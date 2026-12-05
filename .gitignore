@@ -1,0 +1,24 @@
+# Lean build output
+**/.lake/
+*.olean
+*.ilean
+build.log
+
+# External dependencies (cloned separately at pinned commits; see README)
+cubes/grh-lean/
+cubes/schoenfeld-rh-lean/
+deps/
+
+# Copies of third-party READMEs gathered during the literature survey
+landscape/rd_*.md
+landscape/readme_*.md
+
+# Python / editor noise
+__pycache__/
+*.pyc
+.DS_Store
+
+# Third-party content and scratch experiments
+landscape/senamakel_conjectures_README.md
+oeis/*_oeis.txt
+cubes/PrimeCubes/scratch/

@@ -1,0 +1,5 @@
+import Assembly
+#print axioms prime_between_consecutive_cubes
+#print axioms prime_between_consecutive_powers
+#check @prime_between_consecutive_powers
+#print axioms riemannHypothesis

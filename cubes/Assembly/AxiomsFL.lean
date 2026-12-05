@@ -1,0 +1,2 @@
+import FordLucaUnconditional
+#print axioms carmichael_value_taken_twice

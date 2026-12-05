@@ -1,0 +1,9 @@
+import FordLucaQ2
+
+#print axioms FordLuca.bounded_four_iff_bernoulli_fixed
+#print axioms FordLuca.bounded_four_iff_twice_den_dvd
+#print axioms FordLuca.eq_of_mul_bernoulli_den_eq
+#print axioms FordLuca.all_sublevels_bounded_iff_bernoulli_ratios
+#print axioms FordLuca.four_prefix_extends_iff
+#print axioms FordLuca.exists_prime_F_gt
+#print axioms FordLuca.prime_layers_eventually_exceed_doubling

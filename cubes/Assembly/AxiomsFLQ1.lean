@@ -1,0 +1,4 @@
+import FordLucaQ1Unconditional
+
+#print axioms ford_luca_question_one
+#print axioms ford_luca_question_one_many

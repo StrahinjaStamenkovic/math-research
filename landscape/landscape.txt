@@ -1,0 +1,133 @@
+== riemann hypothesis created:>2026-11-19
+leanprover-community/riemann-hypothesis | 2026-11-20 | Lean formalization of the Riemann Hypothesis (Alpöge, 2026-11-20) being cleaned up by members of the Lean community.
+CocoSgt/riemann-hypothesis-lean | 2026-11-20 | Mirror of Levent Alpöge's Lean proof of the Riemann Hypothesis (with Claude). All credit to Levent Alpöge. Source: alpo.ge
+lsernau/grh-lean | 2026-11-25 | A short Lean 4 proof of the Generalized Riemann Hypothesis
+jimjamzola/RH-Alpoge-Reconstruction | 2026-11-21 | An attempt to make the proof of the Riemann hypothesis human readable
+yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis | 2026-11-25 | 
+Riemann-at-home/riemann-at-home | 2026-11-21 | Build the AI proof of the Riemann Hypothesis on your own computer, and add your build to a global map
+sdyy1990/riemann-hypothesis | 2026-11-27 | Self-contained natural-language proof (EN/ZH, amsart) and Lean 4 correspondence for RH and Dirichlet GRH
+Tomodovodoo/Riemann | 2026-11-20 | Levent Alpöge’s claimed proof of the Riemann Hypothesis in 17.4 million lines of Lean.
+1337isnot1337/riemann-hypothesis-minimal | 2026-11-26 | Riemann Hypothesis in Lean 4. Single-file edition
+TomasOrtega/RH | 2026-11-20 | Lean files extracted from the archive accompanying Levent Alpöge’s Riemann Hypothesis note.
+homeowmorphism/riemann-hypothesis-original | 2026-11-22 | Levent Alpöge's Lean 4 submission claiming proofs of the Riemann hypothesis and GRH for Dirichlet L-functions, preserved exactly as publishe
+nasqret/riemann-rev | 2026-11-21 | Status dashboard, guide and map of the formal proof of the Riemann hypothesis announced by Levent Alpöge on 20 November 2026. An independent
+tamnd/riemann | 2026-11-20 | A written proof, for people, of the Lean proof of the Riemann Hypothesis, with learning paths and links to Math 2.0.
+tamnd/riemann-handbook | 2026-11-22 | The Riemann Handbook: the proof of the Riemann Hypothesis in tamnd/riemann-lean, written as mathematics, as PDF and EPUB
+tamnd/riemann-lean | 2026-11-20 | The Lean 4 source of the claimed proof of the Riemann Hypothesis by Levent Alpöge, as released on 2026-11-20, with citation and source hashe
+1337isnot1337/riemann-hypothesis-solved | 2026-11-20 | Lean source archive from Levent Alpöge’s announcement on RH and Dirichlet GRH, in collaboration with Claude.
+AxiomMath/erh-totally-real | 2026-11-29 | A Lean 4 proof of the extended Riemann hypothesis for Dedekind zeta functions of totally real fields, conditional on three published theorem
+luosiallen/riemann-hypothesis-lean-verify | 2026-11-20 | Live, independent kernel re-check of a claimed Lean 4 proof of the Riemann Hypothesis
+ArtificialZeng/Riemann-hypothesis-Auditing | 2026-11-22 | Riemann hypothesis Auditing
+GPT-AGI/Claude-Riemann-Hypothesis | 2026-11-20 | Riemann-Hypothesis-Lean by Levent Alpöge & Claude 黎曼猜想Lean形式化
+math-ai-org/riemann-hypothesis-proof | 2026-11-20 | Riemann Hypothesis Proof
+Li-Hongmin/amazing-riemann-hypothesis | 2026-11-21 | Open book: the 2026 claimed proofs of the Riemann Hypothesis, organised from public sources with citations
+mireklzicar/riemann-proof-map | 2026-11-24 | Interactive map of the declarations a Lean proof of the Riemann hypothesis depends on
+mirkovicdev/riemann-hypothesis-lean | 2026-11-20 | Unmodified mirror of the Lean code accompanying Levent Alpöge's claimed proof of the Riemann Hypothesis (alpo.ge/remark.pdf, 2026-11-20). No
+keithadler/rh-trim | 2026-11-20 | Checking, mapping and shrinking the claimed Lean proof of the Riemann Hypothesis: independent kernels, its structure measured from Lean's ex
+adjoint-functor/theta-periods-to-rh-reader | 2026-11-22 | An English reading edition and interactive proof map of Levent Alpöge’s proposed route from iterated theta lifts to the Riemann hypothesis.
+rh-shrink/rh-shrink.github.io | 2026-11-22 | Size of the Lean proof of the Riemann Hypothesis per commit (unofficial)
+hhu-adam/RiemannGame | 2026-11-21 | Game about the Riemann hypothesis
+judegomila/zeta-explorer | 2026-11-20 | Interactive maps of the Riemann zeta function, the twin-ladder model, physical models built on it, and reader's editions of the Lean proof o
+pengowray/riemann-zeta-proof-visualizer | 2026-11-23 | An explorable map of the Lean 4 formalization of the Riemann Hypothesis (175,187 modules)
+harttraveller/riemann | 2026-11-20 | Claude explanation of alpoge riemann hypothesis.
+AxiomMath/erh-preprint | 2026-11-29 | The extended Riemann hypothesis for Dedekind zeta functions of totally real fields (preprint, LaTeX source and PDF)
+jamesyc/riemann-hypothesis | 2026-11-21 | Byte-exact mirror and independent Comparator setup for the Lean formalization claiming a proof of the Riemann Hypothesis (alpo.ge, 2026-11-2
+andott28/riemann-hypothesis | 2026-11-22 | my unconditional lean proof of the riemann hypothesis
+EveryDevAi/riemann-hypothesis-lean | 2026-11-24 | Copy of Levent Alpöge's Lean 4 formalization of the Riemann Hypothesis, from alpo.ge
+alidasdan/riemann-hypothesis-proof-sources | 2026-11-21 | 
+Reen-Ai-H/riemann-hypothesis-lean-zh | 2026-11-20 | 黎曼猜想 Lean 证明中文导读版：收录 Levent Alpöge（与 Claude 合作）发布的全部 Lean 源码（未改动），附零基础中文解读、作者说明导读、验证指南与原始来源。功劳归 Levent Alpöge。
+leecrossley/crossley-criteria-riemann-hypothesis | 2026-11-23 | The Crossley Criteria for the Riemann hypothesis. Paper and Lean sources on prime windows, Möbius sums and the theta-window proof.
+vincitamore/riemann-lean-account | 2026-11-21 | An account, read from the Lean source, of the argument of Alpöge's formal proof of the Riemann Hypothesis; with an independent build, axiom 
+chubakueno/riemann-lean-verification | 2026-11-21 | Independent kernel verification (nanoda, con-leche --compare) of a Lean 4 proof of the Riemann Hypothesis. Large artifacts: doi:10.5281/zeno
+ProveRiemannHypothesis/ProveRiemannHypothesis.github.io | 2026-11-20 | 
+LiRunGuo/riemann-lean-verification | 2026-11-20 | Independent Lean verification of the claimed Riemann hypothesis proof
+Hertaspace/alpoge-rh-lean-verification | 2026-11-20 | Independent build and axiom check of Levent Alpöge's Lean 4 proof of the Riemann Hypothesis
+yyyyychen/RH-Natural-Language-Proof | 2026-11-24 | A natural-language exposition of the Riemann hypothesis based on Levent Alpöge’s Lean proof.
+KellyJDavis/RiemannHypothesis | 2026-11-20 | Levent Alpöge's Riemann Hypothesis Proof
+YinkaiYu/riemann-hypothesis-zero-free-region-lean4 | 2026-11-21 | Machine-checked Lean 4 proof of the zero-free region of the Riemann zeta function (a core pillar of the Riemann Hypothesis). #1 on the publi
+youbaiyun/riemann-hypothesis-claude-proof-does-not-hold | 2026-11-24 | Audit of a claimed Lean 4 proof of the Riemann Hypothesis: it does not hold. The load-bearing premise is unproven, and the decisive conditio
+adamrsophie/RiemannHypothesis | 2026-11-20 | Mirror and guide to Levent Alpöge's Lean 4 formalization of the Riemann Hypothesis and GRH for Dirichlet L-functions
+james-shore/rh-proof-dependencies | 2026-11-21 | Finding which declarations the Lean 4 proof of the Riemann Hypothesis uses
+GunheeC/rh-lean-verification-atlas | 2026-11-25 | A source-pinned reading atlas for a Lean development concerning the Riemann hypothesis, with mathematical prerequisites, checker records and
+lordxmen2k/Riemann-Hypothesis | 2026-11-21 | The Riemann hypothesis
+AIOvernight/rh-implies-lindelof | 2026-11-20 | Lean 4 formalization of Littlewood's theorem: the Riemann Hypothesis implies the Lindelöf hypothesis
+mrubinst/alpoge-claude-rh-explained | 2026-11-22 | Expository papers on the Lean proofs of the Riemann hypothesis: an outline of the shortened proof, and the Alpöge–Claude proof explained for
+mrjzz/The-Critical-Line-From-Zero-to-the-Riemann-Hypothesis | 2026-11-23 | 从零探索黎曼猜想的科普视频项目
+scientifica007/Independent-Riemann-Hypothesis-Research | 2026-11-28 | Independent Riemann Hypothesis Research
+den-run-ai/riemann | 2026-11-22 | Riemann hypothesis and intuition behind it
+finndoolan-m/rh-lindelof | 2026-11-22 | Lean 4 proof that the Riemann hypothesis implies the Lindelöf hypothesis (sorry-free, on Mathlib + PrimeNumberTheoremAnd)
+francescobianco/riemann-hypothesis | 2026-11-25 | 
+realAaronWu/riemann-hypothesis | 2026-11-21 | 面向数学系研究生的黎曼猜想候选 Lean 证明中文导读
+yawara/riemann-hypothesis | 2026-11-21 | 
+== GRH created:>2026-11-19
+lsernau/grh-lean | 2026-11-25 | A short Lean 4 proof of the Generalized Riemann Hypothesis
+ChatAndBuild/conjectures | 2026-11-24 | Tracking superproject for the Lean RH/GRH conjecture formalisations
+goldbach-proofs-resources/goldbach-grh-circle-toolkit | 2026-11-30 | Pure-Mathlib Lean 4.36.0 Farey/Sobolev & GreedyHittingSet library + fast GRH incremental dev/verification toolkit (Apache-2.0)
+Visio-Vanitas/buchstab-switching | 2026-11-25 | Explicit Chen-type results p + P_K for every even N under GRH
+sdyy1990/riemann-hypothesis | 2026-11-27 | Self-contained natural-language proof (EN/ZH, amsart) and Lean 4 correspondence for RH and Dirichlet GRH
+Euler2023/grh-blueprint | 2026-11-26 | Lean blueprint and bilingual (English & Chinese) monographs for the readable Lean 4 formalization of RH and Dirichlet GRH (lsernau/grh-lean)
+nisbenz/goldbach-grh-lean | 2026-11-26 | Explicit Weak Goldbach & Binary Goldbach exceptional-set proofs under GRH with Lean 4 formalizations and independent verifiers
+1337isnot1337/riemann-hypothesis-solved | 2026-11-20 | Lean source archive from Levent Alpöge’s announcement on RH and Dirichlet GRH, in collaboration with Claude.
+firework890/GRH | 2026-11-27 | 关于广义GRH中文译本
+mrubinst/grh-lean-verification | 2026-11-20 | Independent check of the Lean 4 proof of RH / GRH for Dirichlet L-functions (Alpöge–Claude, Nov 2026)
+rh-lean-roadmap/rh-lean-roadmap | 2026-11-21 | A mathematical exposition of Alpöge’s original Lean proof of RH and Dirichlet GRH, with a source index and shorter reading guides.
+startigerjln/GRH-Alpoge-Shortest | 2026-11-30 | A Lean validation for GRH-Alpoge Yay [circular]
+homeowmorphism/riemann-hypothesis-original | 2026-11-22 | Levent Alpöge's Lean 4 submission claiming proofs of the Riemann hypothesis and GRH for Dirichlet L-functions, preserved exactly as publishe
+james-shore/rh-proof-trimmed | 2026-11-21 | The Lean 4 proof of RH and GRH for Dirichlet L-functions, made smaller by mechanical steps only
+bjorn-martinsson/grh-1line | 2026-11-26 | I have discovered a truly marvelous proof of the GRH, which my monitor is too narrow to contain.
+tamnd/grh-lean-handbook | 2026-11-26 | A textbook on the Lean proof of GRH in lsernau/grh-lean, for students
+rmrhproof-sudo/grhdlf | 2026-11-27 | A complete proof in prose of GRH for Dirichlet L-functions via a one-sided criterion for twisted prime sums and a theta-lift lattice argumen
+FibonacciAi/lean-grh-settled | 2026-11-27 | Which 'assuming GRH' papers the Lean RH/GRH proof would settle
+ilyasbrahim520/MemoireGRH | 2026-11-26 | mémoire de GRH
+thekeunpie-hash/rh-lean-dissection | 2026-11-21 | Static audit, Lean 4 verification harnesses, and refactoring experiments for the published RH/GRH formalization.
+lacostasaulsberry609-bot/GRH-172-Page-Proof | 2026-11-22 | GRH 172-page proof
+morley988/grh | 2026-11-27 | 
+hakmesyo/goldbach-grh-explicit-lean | 2026-12-01 | goldbach grh explicit lean
+thatnealpatel/grh | 2026-11-21 | Auto-formalization of A. M. Masullo, The Music of the Primes
+josecelestinrenambohajaina-byte/GRH | 2026-11-23 | 
+Amine-Rahmani-19112002/GRH | 2026-11-30 | 
+DeepTheory-Labs/GRH | 2026-11-21 | Riemann hypothesis: Visualizations, Simplifications, Interpretability
+mjtb49/GRH | 2026-11-26 | An (AI-generated) paper showing the "second-generation" proof of the Riemann hypothesis for Dirichlet L-functions.
+Orc-Lee-Chem/GRH | 2026-11-22 | 
+mozow01/rh-grh-lean-arm64-reproduction | 2026-11-27 | rh-grh-lean-arm64-reproduction
+TOTOGT/alpoge-replay-runner | 2026-11-21 | alpoge-replay-runner the GRH hopefully 
+darismiddleton2012-cell/grhdh | 2026-11-27 | 
+duckbroooquack-alt/grherth | 2026-11-21 | rthrthetrhrthe
+Kochimata-Sanae/grh-unconditional | 2026-11-29 | Unconditional corollaries of the Alpoge (2026) GRH formalization; blocked only by the goldbach-proofs GRH import guard
+ShivMunagala/grh-simplification-drive | 2026-11-21 | Drive to simplify Alpoge's GRH proof
+gulfbardplain/grhdnupc | 2026-11-30 | 
+Grhenyx/Grhenyx | 2026-11-27 | 
+picopigeonflash/grhvixgl | 2026-11-28 | 
+markusdemedeiros/AnyGeo-Nuke | 2026-11-27 | anyGeometry, extracted from the proof of GRH
+roza/rh-grh | 2026-11-30 | Tools for RH-GRH Alpöge  proof exploration 
+SiglabsOP/grhlu | 2026-11-25 | 
+Kaboomlolxd/Shortened-RH-proof | 2026-11-30 | A shortened hand proof of Dirichlet GRH.
+AugustBrenner/grh-compact-companion | 2026-11-27 | An expository companion and modular Lean 4 walkthrough (src/Readable/) for the Alpoge-Claude grh-compact proof of GRH
+shivamoop/healthaids-website | 2026-11-30 | Health Aids transition redirect to GRH India
+luizfneves404/grh-port | 2026-12-01 | Port of the Lean 4 proof of RH and Dirichlet GRH (Alpöge, with Claude) to Lean v4.33.1 / Mathlib 0df444a
+FibonacciAi/grh-flags | 2026-11-28 | Which 'assuming GRH' results does the 2026 Lean proof of RH + Dirichlet GRH settle? A field-by-field checker.
+Sidler4Hare/alpoge-claude-rh-reconstruction | 2026-11-21 | Independent paper reconstruction of the Alpöge–Claude Lean formalization of RH/GRH (Nov 2026). Not authored by Alpöge.
+Beneficial-AI-Foundation/grh-compact | 2026-11-26 | Compact Lean 4 proof of RH and GRH for Dirichlet L-functions
+rmrhproof-sudo/grhdlf-short | 2026-11-29 | A short account of the analytic reductions for RH and Dirichlet GRH, with a Lean verification bundle.
+mohamedaminemhamdii05-source/amine-grh | 2026-11-25 | HR management web app - Angular, Node.js/Express, MongoDB
+gww1261/grh-monograph | 2026-11-30 | Complete 5-paper LaTeX/PDF monograph of the Alpöge–Claude proof of GRH and RH, cross-indexed to the Lean 4 formalization (grh-lean).
+zhangcy122/grh-atlas | 2026-11-26 | Static 53-layer dependency viewer, reverse-BFS collapse simulator, and source-pinned audit guide for the 477k-line Lean 4 proof of GRH (Leve
+amrehan/grh-miller | 2026-11-22 | Lean 4: explicit consequences of GRH for Dirichlet L-functions, incl. a verified deterministic Miller primality test (unconditional via Alpö
+JoseBrox/GRH_distillation | 2026-11-21 | A distillation and simplification of Alpöge's Lean proof with Claude of GRH. Also a more simplified proof of ordinary RH. Prouced with Astra
+senamakel/lls-grh | 2026-11-24 | Lean 4: explicit least-prime and L(1,chi) bounds under GRH (Lamzouri–Li–Soundararajan 2015). Work in progress.
+senamakel/grosswald-grh | 2026-11-22 | Lean 4 proof of Grosswald's conjecture from GRH: every prime p > 409 has a primitive root below √p − 2 (McGown–Treviño–Trudgian)
+senamakel/weinberger-grh | 2026-11-24 | Lean 4: Euler's idoneal numbers and class number one under GRH (Weinberger 1973). Work in progress.
+ultronozm/grh-workbook | 2026-11-25 | 
+slatinwine/grh-lean-guide | 2026-11-26 | 广义黎曼猜想 Lean 形式化证明 · 中文导读（通俗版 / 逐引理详解 / 本机验证报告）
+simsim314/GRH-Prose-Sernau | 2026-12-02 | A full prosafication of Lean proof by Luke Sernau
+== RH consequence lean created:>2026-11-19
+HaveMindHive/rh-consequences | 2026-11-27 | Prime-counting consequences of the proven Riemann hypothesis in Lean 4: psi, theta, pi within sqrt(x) up to logs, checked in the community R
+hhh2210/rh-grh-consequences | 2026-11-21 | Lean proofs of the small-character-witness reduction for Miller testing and the von Koch prime-counting reduction.
+senamakel/erdos-770 | 2026-11-24 | GRH implies Erdős 770(iii), with an explicit bound h(n) ≤ max{P(n), C log² n}, in Lean (RH-consequence; not a resolution of Erdős 770)
+== unconditional alpoge created:>2026-11-19
+Kochimata-Sanae/grh-unconditional | 2026-11-29 | Unconditional corollaries of the Alpoge (2026) GRH formalization; blocked only by the goldbach-proofs GRH import guard
+amrehan/grh-miller | 2026-11-22 | Lean 4: explicit consequences of GRH for Dirichlet L-functions, incl. a verified deterministic Miller primality test (unconditional via Alpö
+amrehan/paley-nonresidue | 2026-11-25 | Lean 4: least quadratic non-residue > (log p loglog p)/8 infinitely often, and Paley cliques — Montgomery's GRH theorem made unconditional v
+== assuming GRH lean created:>2026-11-19
+FibonacciAi/lean-grh-settled | 2026-11-27 | Which 'assuming GRH' papers the Lean RH/GRH proof would settle
+FibonacciAi/grh-flags | 2026-11-28 | Which 'assuming GRH' results does the 2026 Lean proof of RH + Dirichlet GRH settle? A field-by-field checker.

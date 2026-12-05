@@ -1,0 +1,34 @@
+name = "PrimeCubes"
+defaultTargets = ["PrimeCubes"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "PrimeCubes"
+
+[[lean_lib]]
+name = "FanPollack"
+
+[[lean_lib]]
+name = "Erdos985"
+
+[[lean_lib]]
+name = "Ankeny"
+
+[[lean_lib]]
+name = "BachSorenson"
+
+[[lean_lib]]
+name = "Vendor"
+
+[[lean_lib]]
+name = "LLS"
+
+[[lean_lib]]
+name = "Elkies"
+
+[[lean_lib]]
+name = "FordLuca"

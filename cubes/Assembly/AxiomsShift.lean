@@ -1,0 +1,12 @@
+import ShiftDensity
+import PomeranceOrdered
+import SchemmelShift
+
+#print axioms ShiftedProduct.exceptions_card_le
+#print axioms ShiftedProduct.exceptions_relative_density_zero
+#print axioms pomerance_ordered_exceptions_card_le
+#print axioms pomerance_ordered_density_zero
+#print axioms pomerance_ordered_arbitrarily_large
+#print axioms pomerance_square_cutoff
+#print axioms SchemmelShift.singleton_of_condition
+#print axioms SchemmelShift.phi78_singleton

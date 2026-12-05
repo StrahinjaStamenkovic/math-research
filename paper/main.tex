@@ -1,0 +1,165 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\_\do\.}\makeatother
+\newcommand{\Lean}[1]{\nolinkurl{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title[Pratt trees, Schemmel totients and ordered prime products]{Formalized consequences of
+Dirichlet GRH for Pratt trees, Schemmel totients and ordered prime products}
+\author{Strahinja Stamenkovi\'c}
+\thanks{Mathematical blueprints and reviews were produced with Astra (OpenAI) and the Lean
+formalizations with Claude (Anthropic); see \S\ref{sec:credit}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+
+\begin{abstract}
+Dirichlet GRH now has a formal proof in Lean. Using it, we prove and formalize in Lean 4 several
+statements about primes in arithmetic progressions with constrained shifted factorizations.
+(i) Ford--Luca's Question~1: every proper prime power $p^a$ is the largest proper prime power in
+the Pratt tree of some prime $q$ with $p^a\parallel q-1$, together with an explicit count of such $q$.
+(ii) Subbarao--Yip's sufficient condition (Theorem~5.8) for a unique preimage of the second Schemmel
+totient never holds.
+(iii) An exact least-prime criterion for Subbarao--Yip's ordered conjecture~5.9, the shift-$2$
+analogue of Koch's criterion for Pomerance's ordered conjecture, which we formalize at the same time.
+(iv) An elementary proof that, for every shift $k$, the ordered shifted-product divisibility fails
+for at most $\lfloor\sqrt X\rfloor+k\lfloor\log_2X\rfloor$ primes up to $X$.
+(v) For the Schemmel totient $\Phi_6$, the case Yip conjectured to satisfy Carmichael's conjecture:
+the analogue of Pomerance's condition fails whenever $5\mid\Phi_6(x)$.
+We also record a Bernoulli-denominator reformulation of Ford--Luca's Questions~2 and~3.
+Finite ranges are covered by kernel-checked Lucas certificates.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and the analytic input}
+For a prime $q$ let $f(q)$ be the largest proper prime power occurring in the Pratt tree of $q$
+\cite{FL}. All analytic arguments go through one weighted lower bound for primes $q<x=(p^a h)^2$
+with $p^a\parallel q-r$, proved from Dirichlet GRH (Lean: \Lean{FordLuca.exact_progression_card_ge}).
+GRH enters as \Lean{LFunction_ne_zero_of_half_lt_re} from the Lean development
+\nolinkurl{grh-lean/grh-compact}. Each displayed theorem depends only on the axioms \Lean{propext},
+\Lean{Classical.choice} and \Lean{Quot.sound}, and passes \Lean{leanchecker}.
+Versions: Lean~4.35.0, Mathlib \texttt{56a00585}, grh-compact \texttt{72fead10},
+schoenfeld-rh-lean \texttt{0e52d7b1}.
+
+\section{Ford--Luca's Question 1}
+\begin{theorem}[\Lean{ford_luca_question_one}]
+For every prime $p$ and $a\ge2$ there is a prime $q$ with $p^a\parallel q-1$ and $f(q)=p^a$.
+\end{theorem}
+\begin{theorem}[\Lean{ford_luca_question_one_many}]
+If $M=p^a\ge 2^{78}$ with $a\ge2$ and $b=\lfloor\log_2M\rfloor$, there are more than $8Mb$ such
+primes $q<M^2(8b)^2$.
+\end{theorem}
+Ford and Luca \cite{FL} prove the weaker $f(q)<p^{a+1}$ under ERH and ask whether equality
+$f(q)=p^a$ is attainable. The proof counts weighted primes in the two progressions modulo $p^a$
+and $p^{a+1}$, with the Pratt cutoff $p^a+1$. It bounds bad primes by a harmonic chain recurrence
+in the middle range $2^{30}\le p^a<2^{78}$ and by an inverse-square chain sum above. Below $2^{30}$
+it uses 3{,}806 certificates. The deduction of their Conjecture~1, that every value of
+Carmichael's $\lambda$ is taken twice, is also formalized (\Lean{carmichael_value_taken_twice}).
+That implication was previously recorded in prose; see \S\ref{sec:credit}.
+
+\section{The second Schemmel totient}
+Let $\Phi_k$ be multiplicative with $\Phi_k(p^e)=p^{e-1}(p-k)$ for $p>k$ and $0$ otherwise
+\cite{SY,Yip}.
+\begin{theorem}[\Lean{subbarao_yip_condition_never_holds}]
+For every $n\ge1$ there is a prime $r\ge3$ with $r-2\mid\Phi_2(n)$ and $r^2\nmid n$. Hence the
+sufficient condition of \cite[Thm.~5.8]{SY} for $N_2(\Phi_2(n))=1$ never holds.
+\end{theorem}
+The proof is a least-missing-prime-power descent through shifted Pratt trees ($q-2$ in place of
+$q-1$). In the chain bound, unit multipliers cannot occur on consecutive edges, since $r,r+2,r+4$
+are never all prime for $r>3$. The finite range uses 7{,}025 Lucas certificates.
+
+\section{Ordered shifted products}
+For $k\ge1$ and a prime $r>k$ put $P_k(r)=\prod_{k<p<r}p(p-k)$ over primes $p$. The divisibility
+$r-k\mid P_k(r)$ is Pomerance's ordered conjecture for $k=1$
+\cite{Pom74}, \cite[Conj.~10]{BM}, and Subbarao--Yip's Conjecture~5.9 for $k=2$ \cite{SY}. For
+general $k$ it is the statement of \cite[Rem.~5.11]{SY}, which they note fails for $k=3,4$.
+
+\begin{theorem}[\Lean{ShiftedProduct.exceptions_card_le}; elementary]
+For every $k\ge1$ and $X$, at most $\lfloor\sqrt X\rfloor+k\lfloor\log_2X\rfloor$ primes $r\le X$
+have $r-k\nmid P_k(r)$. In particular the failures have relative density zero.
+\end{theorem}
+\noindent The idea: a failure has a prime power $p^e\parallel r-k$ missing from $P_k(r)$, with
+$e\ge2$ when $p>k$. A later failure with the same base needs a strictly larger exponent, by at
+least two when $p>k$, because the earlier failure contributes $r-k$ to the product. The map
+$r\mapsto p^{\lfloor e/2\rfloor}$, or $r\mapsto(p,e)$ when $p\le k$, is injective.
+
+\begin{theorem}[\Lean{ShiftCriterion.criterion}]\label{thm:crit}
+Let $k\in\{1,2\}$ and let $r>k$ be prime. Then $r-k\nmid P_k(r)$ if and only if there is a prime
+$p\ge8192$ with $p^2\mid r-k$ such that $r$ is the least prime $s>k$ with $p\mid s-k$.
+\end{theorem}
+For $k=1$ this is Koch's Corollary~2 \cite{Koch} with threshold $8192$ in place of $45000$; Koch's
+deduction is not formalized. For $k=2$ we have not found it in the literature. Subbarao--Yip
+\cite[Rem.~5.10]{SY} and Yip \cite[Rem.~2.2.11]{Yip} state only that such an $r$ would be a
+counterexample.
+
+The proof is a valuation comparison. Primes $p<8192$ are handled analytically once
+$(64e)^2\le p^{e-2}$, and otherwise by 2{,}055 certified chains (4{,}306 primes). For
+$p\ge8192$ and $e\ge3$ one application of the progression bound with $h=2e\lfloor\log_2p\rfloor$
+yields $e-1$ earlier primes in the class. For $e=2$ the dichotomy is exactly the least-prime
+condition.
+\begin{corollary}
+For every prime $p\le10^6$, the least prime $s>k$ with $s\equiv k\pmod p$ is not $\equiv k\pmod{p^2}$,
+for both $k=1$ and $k=2$ (computation). So a counterexample to either conjecture requires a prime
+$p>10^6$ with this property.
+\end{corollary}
+
+\section{The shift $6$}
+Subbarao and Yip \cite[\S7]{SY} suggest that Carmichael's conjecture may hold for $\Phi_k$ when
+$k+1$ and $2k+1$ are prime. Yip proves that singletons exist whenever the forced sequence
+$q_{k,n}$ stops at length $2$ under mild conditions \cite[Thm.~2.4.9]{Yip}, which covers
+$k=18,30,78,96,\dots$. He conjectures that the sequence is infinite for $k=2$ and $k=6$
+\cite[Conj.~5.8.1]{Yip}.
+\begin{theorem}[\Lean{schemmel6_condition_fails}]
+For every $x\ge1$ with $0\ne\Phi_6(x)$ and $5\mid\Phi_6(x)$ there is a prime $r>6$ with
+$r-6\mid\Phi_6(x)$ and $r^2\nmid x$. By the analogue of \cite[Thm.~5.8]{SY}, which holds for every
+shift with the same proof, the Pomerance-type sufficient condition for a unique preimage fails
+for all such $x$.
+\end{theorem}
+New ingredients compared with $k=2$:
+\begin{itemize}
+\item runs of unit edges $s,s+6,\dots$ in the chain have at most four primes above $5$, giving
+  $\sum_{\mathrm{bad}}r^{-2}\le\frac{100}{11}\sum_{\mathrm{roots}}r^{-2}$;
+\item two distinct witnesses are needed at the base $5$, which lies below the shift;
+\item 8{,}415 certificates cover the finite range.
+\end{itemize}
+The case $5\nmid\Phi_6(x)$ remains open. A positive $x$ satisfying the condition exists if and
+only if a certain iterative closure of primes stabilizes, a question of the same kind as the
+infinitude of the forced sequence. That sequence begins $7,13,19,97,103,109,139,727,\dots$
+and has $179$ terms below $10^7$.
+
+\section{Ford--Luca's Questions 2 and 3}
+Let $D(n)$ be the denominator of the Bernoulli number $B_n$.
+\begin{theorem}[Lean]
+Only finitely many primes $q$ have $f(q)\le4$ if and only if $n=2D(n)$ has a positive even
+solution; such a solution is unique. Moreover $f(q)\to\infty$ along the primes if and only if
+every positive integer equals $n/D(n)$ for some positive even $n$.
+\end{theorem}
+\noindent (\Lean{bounded_four_iff_bernoulli_fixed}, \Lean{eq_of_mul_bernoulli_den_eq},
+\Lean{all_sublevels_bounded_iff_bernoulli_ratios}.)
+The primes with $f(q)\le4$ are exactly OEIS A229289, which is conjectured to be infinite. The
+first statement thus links that conjecture, and A341858, to Ford--Luca's Question~2.
+Computation shows that any solution of $n=2D(n)$ exceeds $10^{731195}$.
+
+\section{Credit and prior art}\label{sec:credit}
+The deduction ``Dirichlet GRH $+$ Ford--Luca $\Rightarrow$ every value of $\lambda$ is taken twice''
+and the nonexistence of $n$ satisfying Pomerance's 1974 criterion were written up in prose before
+this work (repository \nolinkurl{1337isnot1337/solved-conjectures}, 2026-11-20). For those two results
+our contribution is the Lean proof, and for the former a different proof of Ford--Luca's
+Conjecture~2. Theorem~\ref{thm:crit} for $k=1$ is due to Koch \cite{Koch}. The singleton values
+of $\Phi_k$ at $k=18,30,78,\dots$ are due to Yip \cite{Yip}. Mathematical blueprints and reviews
+were produced with Astra (OpenAI), and the Lean implementations with Claude (Anthropic).
+
+\begin{thebibliography}{9}
+\bibitem{BM} J.~Barthel, V.~M\"uller, A conjecture on primes in arithmetic progressions and geometric intervals, Amer.\ Math.\ Monthly 129 (2022), 979--983.
+\bibitem{FL} K.~Ford, F.~Luca, The number of solutions of $\lambda(x)=n$, Integers 11A (2011), arXiv:1010.5442.
+\bibitem{Koch} B.~L.~Koch, The $t=2$ case of the Barthel--M\"uller conjecture, Zenodo (2026), doi:10.5281/zenodo.24560310.
+\bibitem{Pom74} C.~Pomerance, On Carmichael's conjecture, Proc.\ Amer.\ Math.\ Soc.\ 43 (1974), 297--298.
+\bibitem{SY} M.~V.~Subbarao, L.~W.~Yip, Carmichael's conjecture and some analogues, in: Th\'eorie des nombres (Qu\'ebec, 1987), de Gruyter, 1989, 928--941.
+\bibitem{Yip} L.-W.~Yip, On Carmichael type problems for the Schemmel totients and some related questions, Ph.D.\ thesis, University of Alberta, 1989, doi:10.7939/R33N20K73.
+\end{thebibliography}
+\end{document}

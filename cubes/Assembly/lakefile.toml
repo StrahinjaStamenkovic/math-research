@@ -1,0 +1,61 @@
+name = "Assembly"
+defaultTargets = ["Assembly"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "GRH"
+path = "../grh-lean/grh-compact"
+
+[[require]]
+name = "SchoenfeldRH"
+path = "../schoenfeld-rh-lean"
+
+[[require]]
+name = "PrimeCubes"
+path = "../PrimeCubes"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "FanPollackUnconditional"
+
+[[lean_lib]]
+name = "ElkiesUnconditional"
+
+[[lean_lib]]
+name = "FordLucaUnconditional"
+
+[[lean_lib]]
+name = "PomeranceUnconditional"
+
+[[lean_lib]]
+name = "FordLucaQ1Unconditional"
+
+[[lean_lib]]
+name = "SchemmelUnconditional"
+
+[[lean_lib]]
+name = "SchemmelDensity"
+
+[[lean_lib]]
+name = "FordLucaQ2"
+
+[[lean_lib]]
+name = "ShiftDensity"
+
+[[lean_lib]]
+name = "PomeranceOrdered"
+
+[[lean_lib]]
+name = "SchemmelShift"
+
+[[lean_lib]]
+name = "Schemmel6Unconditional"
+
+[[lean_lib]]
+name = "ShiftCriterion"
