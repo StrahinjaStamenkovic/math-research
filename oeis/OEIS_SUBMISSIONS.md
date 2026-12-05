@@ -58,6 +58,6 @@ This reuses von Staudt–Clausen: A027642(n) = ∏ p over primes p with p−1 | 
   Our closure enumeration is equivalent: each term depends only on smaller terms.
 
 ## Before any of these
-- The Lean-proof remarks need a public link to the code. Either publish the repository first
-  (step 3 of the plan) or drop the "(Proved in Lean 4)" phrases.
+- Lean proofs are public at https://github.com/StrahinjaStamenkovic/math-research. Add that link
+  to the LINKS section wherever a comment says "(Proved in Lean 4)".
 - OEIS style puts editorial comments in the comment field, signed with your name and date.
