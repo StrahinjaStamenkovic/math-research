@@ -1,5 +1,6 @@
 import Main
 import FordLuca.BarthelMueller.Main
+import FordLuca.BarthelMueller.Count
 
 /-!
 # Barthel–Müller, Conjecture 2 for exponents `t ≥ 2`, with Dirichlet GRH discharged by `grh-compact`
@@ -25,3 +26,10 @@ theorem barthel_mueller_window {q : ℕ} (a : ZMod q) (X : ℝ) (hq : 2 ≤ q) (
     (ha : IsUnit a) : ∃ p : ℕ, p.Prime ∧ X < p ∧ (p : ℝ) < q * X ∧ (p : ZMod q) = a :=
   BarthelMueller.real_window (fun N _ χ s h1 h2 => LFunction_ne_zero_of_half_lt_re N χ s h1 h2)
     a X hq hX ha
+
+/-- Koch's count (Theorem 1): for `q ≥ 45000` and real `t ≥ 2`, every reduced class mod `q` has more
+than `q^((t+1)/2)` primes strictly between `q^t` and `q^(t+1)`. -/
+theorem barthel_mueller_koch_count {q a : ℕ} {t : ℝ} (hq : 45000 ≤ q) (ht : 2 ≤ t) (ha : a.Coprime q) :
+    (q : ℝ) ^ ((t + 1) / 2) < ((Finset.range (⌈(q : ℝ) ^ (t + 1)⌉₊ + 1)).filter
+      (fun p : ℕ => p.Prime ∧ (q : ℝ) ^ t < p ∧ (p : ℝ) < (q : ℝ) ^ (t + 1) ∧ p ≡ a [MOD q])).card :=
+  BarthelMueller.koch_count (fun N _ χ s h1 h2 => LFunction_ne_zero_of_half_lt_re N χ s h1 h2) hq ht ha

@@ -971,6 +971,7 @@ with `p ≡ a (mod q)`. Hence there is a prime `q^t < p < q^(t+1)` in every redu
     (32,830 distinct, at most 1,086,331).
   - `generate_chains.py` reproduces these counts, and they match Astra's independent run. SHA-256 `c18daac4…`.
 - `q = 2` is Bertrand's postulate.
+- `Count.lean` proves Koch's count, `barthel_mueller_koch_count` in the assembly. For `q ≥ 45000` and `n ≥ q²` the window holds more than `2√(qn)` primes, so `(q^t, q^(t+1))` holds more than `q^((t+1)/2)` of them in each class, for real `t ≥ 2` (blueprint, Lemma 10). Its axioms are the standard three, and `leanchecker` passes.
 - Verification (2026-12-05): `lake build BarthelMuellerUnconditional` passes. `AxiomsBM.lean` reports only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` passes on all seven modules, run one module per call; the table replay takes 724 s.
 
 Prior art: Koch (Zenodo record 24560310, 2026-11-26) proves the integer-exponent statement in prose. He uses
