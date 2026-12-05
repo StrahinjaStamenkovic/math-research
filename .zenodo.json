@@ -1,0 +1,16 @@
+{
+  "title": "Formalized consequences of Dirichlet GRH for Pratt trees, Schemmel totients and ordered prime products",
+  "description": "<p>Lean 4 formalizations, built on the Lean proof of Dirichlet GRH. The results are listed below; full statements, credit and prior art are in RESULTS.md and paper/main.pdf. Kernel-checked certificate tables cover the finite ranges, and the generators that produce them are included.</p><ul><li>Ford&ndash;Luca's Question 1 (exact Pratt-tree value), with a count.</li><li>Subbarao&ndash;Yip's Theorem 5.8 condition never holds.</li><li>An exact least-prime criterion for Pomerance's ordered conjecture (k = 1; Koch's criterion) and for Subbarao&ndash;Yip's Conjecture 5.9 (k = 2).</li><li>An elementary density-zero bound for ordered shifted products, for every shift.</li><li>The Schemmel totient with shift 6: the condition fails whenever 5 divides &Phi;<sub>6</sub>(x).</li><li>Bernoulli-denominator reformulations of Ford&ndash;Luca's Questions 2 and 3.</li></ul>",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Stamenković, Strahinja"}
+  ],
+  "license": "GPL-3.0-only",
+  "keywords": ["Lean 4", "formalization", "Dirichlet GRH", "Pratt tree", "Carmichael function", "Schemmel totient", "Pomerance conjecture", "Subbarao-Yip"],
+  "notes": "Mathematical blueprints and reviews were produced with Astra (OpenAI) and the Lean formalizations with Claude (Anthropic).",
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.24560310", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.7939/R33N20K73", "relation": "references", "scheme": "doi"},
+    {"identifier": "arXiv:1010.5442", "relation": "references", "scheme": "arxiv"}
+  ]
+}

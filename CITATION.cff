@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Formalized consequences of Dirichlet GRH for Pratt trees, Schemmel totients and ordered prime products"
+authors:
+  - family-names: "Stamenković"
+    given-names: "Strahinja"
+license: GPL-3.0-only
+repository-code: "https://github.com/StrahinjaStamenkovic/math-research"
+version: "0.1.0"
+date-released: "2026-12-05"
+keywords:
+  - Lean 4
+  - formalization
+  - Dirichlet GRH
+  - Pratt tree
+  - Schemmel totient
