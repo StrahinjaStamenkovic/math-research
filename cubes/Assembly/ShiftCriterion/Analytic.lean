@@ -11,10 +11,11 @@ open Real
 
 namespace ShiftCriterion
 
-lemma coprime_shift {k p : ℕ} (hk : k = 1 ∨ k = 2) (hp : p.Prime) (hkp : k < p) : k.Coprime p := by
-  rcases hk with rfl | rfl
-  · exact Nat.coprime_one_left p
-  · exact (hp.odd_of_ne_two (by omega)).coprime_two_left
+lemma coprime_shift {k p : ℕ} (hk : 0 < k) (hp : p.Prime) (hkp : k < p) : k.Coprime p := by
+  rw [Nat.coprime_comm, hp.coprime_iff_not_dvd]
+  intro hd
+  have := Nat.le_of_dvd hk hd
+  omega
 
 /-- Turn the progression count into a finset of at least `e - 1` suitable primes. -/
 private lemma supply_of_count {k p e x : ℕ} {T L : ℝ}
@@ -46,7 +47,7 @@ private lemma thirty_six_le {b : ℕ} (hb : 13 ≤ b) : 36 * b ^ 2 ≤ 2 ^ b := 
 
 /-- Large bases: for `p ≥ 8192` and `e ≥ 3` there are `e - 1` primes `k < s < p^e + k`
 with `p ∣ s - k`. -/
-theorem supply_large {k p e : ℕ} (hk : k = 1 ∨ k = 2) (hp : p.Prime) (hmin : 8192 ≤ p)
+theorem supply_large {k p e : ℕ} (hk : 0 < k) (hkp : k < p) (hp : p.Prime) (hmin : 8192 ≤ p)
     (he : 3 ≤ e) :
     ∃ S : Finset ℕ, e - 1 ≤ S.card ∧ ∀ s ∈ S, s.Prime ∧ k < s ∧ p ∣ s - k ∧ s < p ^ e + k := by
   classical
@@ -103,8 +104,7 @@ theorem supply_large {k p e : ℕ} (hk : k = 1 ∨ k = 2) (hp : p.Prime) (hmin :
     push_cast; rw [Real.log_pow]; norm_num
   have hc := FordLuca.exact_progression_card_ge (a := 1) (r := k) (h := h)
     (fun N _ χ z h1 h2 => LFunction_ne_zero_of_half_lt_re N χ z h1 h2) hp le_rfl hh
-    (by simpa using hx) (by simp; rcases hk with rfl | rfl <;> omega)
-    (coprime_shift hk hp (by rcases hk with rfl | rfl <;> omega)) hB
+    (by simpa using hx) (by simpa using hkp) (coprime_shift hk hp hkp) hB
   simp only [pow_one] at hc
   have hT : (0 : ℝ) < (p : ℝ) * (h : ℝ) ^ 2 := by positivity
   have hf : (8.06 + 4 / 3 * (2 * Real.log p)) / (h : ℝ) ≤ 0.44 := by
@@ -127,7 +127,7 @@ theorem supply_large {k p e : ℕ} (hk : k = 1 ∨ k = 2) (hp : p.Prime) (hmin :
       mul_le_mul_of_nonneg_right hpR (show (0 : ℝ) ≤ (2 * b * e) ^ 2 by positivity)]
 
 /-- Small bases in the analytic range: `k < p < 8192`, `(64e)² ≤ p^(e-2)`. -/
-theorem supply_small {k p e : ℕ} (hk : k = 1 ∨ k = 2) (hp : p.Prime) (hkp : k < p)
+theorem supply_small {k p e : ℕ} (hk : 0 < k) (hp : p.Prime) (hkp : k < p)
     (hcap : p < 8192) (he2 : 2 ≤ e) (han : analytic p e) :
     ∃ S : Finset ℕ, e - 1 ≤ S.card ∧ ∀ s ∈ S, s.Prime ∧ k < s ∧ p ∣ s - k ∧ s < p ^ e + k := by
   classical

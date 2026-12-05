@@ -91,10 +91,11 @@ lemma supply {k p e : ℕ} (hk : k = 1 ∨ k = 2) (hp : p.Prime) (hkp : k < p) (
     ∃ S : Finset ℕ, e - 1 ≤ S.card ∧ ∀ s ∈ S, s.Prime ∧ k < s ∧ p ∣ s - k ∧ s < p ^ e + k := by
   by_cases hsmall : p < 8192
   · rcases table_supply hk hp hkp hsmall he2 with ha | ⟨S, hcard, hS⟩
-    · exact supply_small hk hp hkp hsmall he2 ha
+    · exact supply_small (by rcases hk with rfl | rfl <;> norm_num) hp hkp hsmall he2 ha
     · exact ⟨S, hcard.ge, fun s hs => by
         obtain ⟨h1, h2, h3, h4, _⟩ := hS s hs; exact ⟨h1, h2, h3, h4⟩⟩
-  · exact supply_large hk hp (by omega) (hcase.resolve_left hsmall)
+  · exact supply_large (by rcases hk with rfl | rfl <;> norm_num) hkp hp (by omega)
+      (hcase.resolve_left hsmall)
 
 private lemma prior_pos {k r : ℕ} : 0 < priorProduct k r :=
   prod_pos fun t ht => by

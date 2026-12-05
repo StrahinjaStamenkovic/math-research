@@ -13,7 +13,7 @@ Run from `cubes/Assembly`:
 ```powershell
 lake build FordLucaUnconditional PomeranceUnconditional FordLucaQ1Unconditional SchemmelUnconditional SchemmelDensity FordLucaQ2 ShiftDensity PomeranceOrdered SchemmelShift Schemmel6Unconditional ShiftCriterion
 lake env lean AxiomsFL.lean; lake env lean AxiomsPom.lean; lake env lean AxiomsFLQ1.lean
-lake env lean AxiomsSchemmel.lean; lake env lean AxiomsFLQ2.lean; lake env lean AxiomsShift.lean; lake env lean AxiomsSchemmel6.lean; lake env lean AxiomsCriterion.lean
+lake env lean AxiomsSchemmel.lean; lake env lean AxiomsFLQ2.lean; lake env lean AxiomsShift.lean; lake env lean AxiomsSchemmel6.lean; lake env lean AxiomsCriterion.lean; lake env lean AxiomsAllK.lean
 lake env leanchecker <target>   # for each target above
 ```
 
@@ -46,6 +46,7 @@ The Python computations were not rerun in this pass: the Q1 and Schemmel witness
 | 10b | k=78 (in SY §7 family: 79, 157 prime): Φ₇₈(x)=979837 has the single preimage (79·157)², so the Carmichael analogue fails there. Python: singletons also at k=18,30,96,138,228 | `SchemmelShift.phi78_singleton` | no | **Duplicate**: Yip's 1989 thesis, Thm 2.4.9 / Remark 2.4.17 (N₁₈(13357)=1 is his example). Lean formalization only |
 | 10c | Shift k=6: for every x>0 with Φ₆(x)≠0 and 5∣Φ₆(x) there is a prime r>6 with r−6∣Φ₆(x), r²∤x, so the Thm 5.8 condition fails (8,415 Lucas certificates) | `schemmel6_condition_fails` (Schemmel6Unconditional) | yes | None found; Yip's thesis conjectures ℓ₆=∞ (the Carmichael analogue at k=6, Conj. 5.8.1) with no GRH results. The case 5∤Φ₆(x) stays open |
 | 11 | Exact criterion, k ∈ {1,2}: r−k ∤ P_k(r) ⇔ some prime p ≥ 8192 has p² ∣ r−k and r is the least prime s>k with p ∣ s−k (2,055 chains, 4,306 Lucas certificates). Computation (compute/leastprime.c): no base p ≤ 4·10⁹ fails, for both k | `ShiftCriterion.criterion`, `pomerance_criterion`, `subbarao_yip_criterion` (ShiftCriterion) | yes | k=1 is Koch's Corollary 2 (Nov 2026, threshold 45000, not in Lean). k=2 appears new |
+| 11b | Exact criterion for every shift 1 ≤ k ≤ 50: r−k ∤ P_k(r) ⇔ either a prime p ≤ k is deficient (then r < (64k·max(24,k))²; Python lists 406 such pairs (k, r), largest (43, 617), none for k = 1, 2), or the case-11 condition holds with p > k. General form `criterion_general` takes a finite supply hypothesis for k < p < 8192; the k ≤ 50 supply is a kernel-checked table (50,963 chains, 104,596 Lucas certificates, SHA-256 d041a0c5…) | `ShiftCriterion.criterion_le_50`, `criterion_general`, `smallDeficient_lt` (ShiftCriterion) | yes | SY Remark 5.11 asks about general k; no exact criterion found for k ≥ 2 |
 
 ## Open
 - Ford–Luca Q2 / OEIS A229289 (infinitely many F = 4) and Q3. See the README sections from
