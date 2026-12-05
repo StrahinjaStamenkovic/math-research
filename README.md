@@ -1,5 +1,7 @@
 # math-research
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24864428.svg)](https://doi.org/10.5281/zenodo.24864428)
+
 Lean 4 formalizations and computations in analytic and elementary number theory, built on the
 Lean proof of Dirichlet GRH. Results, status and prior-art notes: **[RESULTS.md](RESULTS.md)**.
 Paper draft: **[paper/main.pdf](paper/main.pdf)** (source `paper/main.tex`).
@@ -59,6 +61,10 @@ from GPL-3.0 projects: senamakel/erdos-985, ankeny-grh and bach-sorenson-grh. It
 Apache-2.0 files from PrimeNumberTheoremAnd, under `cubes/PrimeCubes/Vendor/PNT`, with their own
 [LICENSE](cubes/PrimeCubes/Vendor/PNT/LICENSE). The external dependencies grh-lean and
 schoenfeld-rh-lean are not included.
+
+## Citation
+
+Zenodo DOI: [10.5281/zenodo.24864428](https://doi.org/10.5281/zenodo.24864428) covers all versions; v0.1.0 is 10.5281/zenodo.24864429. See [CITATION.cff](CITATION.cff).
 
 ## Credit
 

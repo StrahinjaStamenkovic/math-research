@@ -1,0 +1,9 @@
+# leastprime.c, N = 4e9 (2026-12-05, 16 threads, research WSL)
+k=1 N=4000000000 primes=189961812 failures=0 maxj=418 (p=2140833967) max j/p=0.666667 (p=3)
+k=2 N=4000000000 primes=189961811 failures=0 maxj=403 (p=3466354877) max j/p=0.428571 (p=7)
+131.60 s
+# forced.c k=2 and k=6, N = 4e9
+k=2 N=4000000000 terms=1049720 last=3999985547 log10(prod^2)=18855295.7
+88.01 s
+k=6 N=4000000000 terms=1887 last=3996282817 log10(prod^2)=31985.1
+33.86 s

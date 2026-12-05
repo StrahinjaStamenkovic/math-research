@@ -46,7 +46,8 @@ GRH enters as \Lean{LFunction_ne_zero_of_half_lt_re} from the Lean development
 Versions: Lean~4.35.0, Mathlib \texttt{56a00585}, grh-compact \texttt{72fead10},
 schoenfeld-rh-lean \texttt{0e52d7b1}.
 All Lean sources, certificate generators and data are available at
-\url{https://github.com/StrahinjaStamenkovic/math-research} (GPL-3.0).
+\url{https://github.com/StrahinjaStamenkovic/math-research} (GPL-3.0), archived as
+\href{https://doi.org/10.5281/zenodo.24864428}{doi:10.5281/zenodo.24864428}.
 
 \section{Ford--Luca's Question 1}
 \begin{theorem}[\Lean{ford_luca_question_one}]
@@ -105,9 +106,10 @@ $p\ge8192$ and $e\ge3$ one application of the progression bound with $h=2e\lfloo
 yields $e-1$ earlier primes in the class. For $e=2$ the dichotomy is exactly the least-prime
 condition.
 \begin{corollary}
-For every prime $p\le10^6$, the least prime $s>k$ with $s\equiv k\pmod p$ is not $\equiv k\pmod{p^2}$,
-for both $k=1$ and $k=2$ (computation). So a counterexample to either conjecture requires a prime
-$p>10^6$ with this property.
+For every prime $p\le4\cdot10^9$ (189{,}961{,}812 primes), the least prime $s>k$ with
+$s\equiv k\pmod p$ is not $\equiv k\pmod{p^2}$, for both $k=1$ and $k=2$; indeed
+$s=k+jp$ with $j\le418$ throughout (computation). So a counterexample to either conjecture
+requires a prime $p>4\cdot10^9$ with this property.
 \end{corollary}
 
 \section{The shift $6$}
@@ -132,7 +134,10 @@ New ingredients compared with $k=2$:
 The case $5\nmid\Phi_6(x)$ remains open. A positive $x$ satisfying the condition exists if and
 only if a certain iterative closure of primes stabilizes, a question of the same kind as the
 infinitude of the forced sequence. That sequence begins $7,13,19,97,103,109,139,727,\dots$
-and has $179$ terms below $10^7$.
+and has $1{,}887$ terms below $4\cdot10^9$. By \cite[Thm.~2.4.7]{Yip}, a unique preimage of
+$\Phi_6$ would therefore exceed $10^{31985}$. Likewise the $1{,}049{,}720$ terms of the
+$k=2$ sequence (OEIS A110358) below $4\cdot10^9$ show that any $x$ with $N_2(\Phi_2(x))=1$
+exceeds $10^{18855295}$, improving the bound $10^{120000}$ of \cite[Thm.~5.6]{SY}.
 
 \section{Ford--Luca's Questions 2 and 3}
 Let $D(n)$ be the denominator of the Bernoulli number $B_n$.

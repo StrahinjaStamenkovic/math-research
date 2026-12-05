@@ -36,8 +36,8 @@ This reuses von Staudt–Clausen: A027642(n) = ∏ p over primes p with p−1 | 
   b-file has 10000 terms (Giovanni Resta). Two independent sieves agree; the code is
   `cubes/PrimeCubes/FordLuca/Schemmel/forced_primes.py`.
 - **Comment draft:**
-  > Using all terms below 5*10^7, the bound in Subbarao and Yip's comment improves: if
-  > Phi_2(x) = m has a unique solution, then x > 10^702848.
+  > Using all 1049720 terms below 4*10^9, the bound in Subbarao and Yip's comment improves:
+  > if Phi_2(x) = m has a unique solution, then x > 10^18855295.
 - **Reference to add:** Lee-Wah Yip, *On Carmichael type problems for the Schemmel totients and
   some related questions*, Ph.D. thesis, University of Alberta, 1989, https://doi.org/10.7939/R33N20K73.
 
@@ -45,7 +45,7 @@ This reuses von Staudt–Clausen: A027642(n) = ∏ p over primes p with p−1 | 
 
 - **Name:** Primes q_n with q_1 = 7, q_2 = 13, and q_{n+1} the smallest prime > q_n such that
   q_{n+1} − 6 divides q_1*q_2*...*q_n.
-- **Data** (179 terms below 10^7; full list in `forced_k6.txt`):
+- **Data** (1887 terms below 4*10^9; full list in `forced_k6.txt`; C enumeration `compute/forced.c`):
   7, 13, 19, 97, 103, 109, 139, 727, 733, 739, 769, 1423, 1429, 2647, 5179, 9613, 9619, 9967,
   9973, 10009, 12907, 13933, 14323, 14503, 18493, 18583, 25447, 25453, 27043, 67339, …
 - **Comment draft:**
