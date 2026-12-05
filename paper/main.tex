@@ -112,6 +112,20 @@ $s=k+jp$ with $j\le418$ throughout (computation). So a counterexample to either 
 requires a prime $p>4\cdot10^9$ with this property.
 \end{corollary}
 
+For general $k$ the same valuation comparison gives an exact criterion relative to a finite
+supply of chains (\Lean{ShiftCriterion.criterion\_general}). The only new phenomenon is a
+deficient prime $p\le k$. A second application of the progression bound, with residue
+$k\bmod p$, shows that such a deficiency forces $r<(64k\max(24,k))^2$
+(\Lean{ShiftCriterion.smallDeficient\_lt}).
+\begin{theorem}[\Lean{ShiftCriterion.criterion\_le\_50}]
+Let $1\le k\le50$ and let $r>k$ be prime. Then $r-k\nmid P_k(r)$ if and only if either some prime
+$p\le k$ has $v_p(P_k(r))<v_p(r-k)$, in which case $r<(64k\max(24,k))^2$, or the condition of
+Theorem~\ref{thm:crit} holds with a prime $p>k$.
+\end{theorem}
+The supply for $k\le50$ is a kernel-checked table of 50{,}963 chains (104{,}596 certified
+primes). A Python enumeration finds 406 small-base exceptions $(k,r)$ with $k\le50$, none for
+$k\le2$; the largest is $(43,617)$.
+
 \section{The shift $6$}
 Subbarao and Yip \cite[\S7]{SY} suggest that Carmichael's conjecture may hold for $\Phi_k$ when
 $k+1$ and $2k+1$ are prime. Yip proves that singletons exist whenever the forced sequence
@@ -138,6 +152,25 @@ and has $1{,}887$ terms below $4\cdot10^9$. By \cite[Thm.~2.4.7]{Yip}, a unique 
 $\Phi_6$ would therefore exceed $10^{31985}$. Likewise the $1{,}049{,}720$ terms of the
 $k=2$ sequence (OEIS A110358) below $4\cdot10^9$ show that any $x$ with $N_2(\Phi_2(x))=1$
 exceeds $10^{18855295}$, improving the bound $10^{120000}$ of \cite[Thm.~5.6]{SY}.
+
+\section{Barthel--M\"uller's Conjecture 2 for exponents $t\ge2$}
+Barthel and M\"uller \cite[Conj.~2]{BM} ask for a prime $p\equiv a\pmod q$ with
+$q^t\le p<q^{t+1}$ whenever $\gcd(a,q)=1$.
+\begin{theorem}[\Lean{barthel\_mueller\_window}]
+For every $q\ge2$, every real $X\ge q^2$ and every $a$ coprime to $q$ there is a prime $p\equiv
+a\pmod q$ with $X<p<qX$. In particular Conjecture~2 holds for every real exponent $t\ge2$.
+\end{theorem}
+Comparing the weighted sums $\sum_{m<Y,\,m\equiv a}\Lambda(m)(1-m/Y)$ at $Y=qn$ and $Z=2n$, the
+latter multiplied by $2(1-1/q)$, isolates the open window $(n,qn)$. The two-sided GRH bounds then give
+\[
+\varphi(q)\,\#\{n<p<qn\}\log(qn)\ \ge\ \frac{(q-2)^2}{2q}\,n-U\sqrt{qn}-2V\sqrt{2n},
+\]
+where $U,V\ll\varphi(q)\log q$ are explicit. This is positive for all $q\ge1024$, $n\ge q^2$, and
+beyond an explicit cutoff $H(q)$ for smaller $q$. The rest, $3\le q<1024$ and $q^2\le n<H(q)$, is
+covered by chains of certified primes: 338 moduli and 69{,}308 witnesses. The case $q=2$ is Bertrand's
+postulate. Koch \cite{Koch} proved the integer-exponent statement in prose, using GRH for
+$q\ge45000$ together with Barthel--M\"uller's computation. Ours is formalized, uses the
+threshold $1024$, and covers real exponents at small moduli.
 
 \section{Ford--Luca's Questions 2 and 3}
 Let $D(n)$ be the denominator of the Bernoulli number $B_n$.

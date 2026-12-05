@@ -59,3 +59,7 @@ name = "Schemmel6Unconditional"
 
 [[lean_lib]]
 name = "ShiftCriterion"
+globs = ["ShiftCriterion.*"]
+
+[[lean_lib]]
+name = "BarthelMuellerUnconditional"

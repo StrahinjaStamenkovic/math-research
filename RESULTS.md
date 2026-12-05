@@ -11,9 +11,9 @@ which makes those theorems unconditional in the project.
 Run from `cubes/Assembly`:
 
 ```powershell
-lake build FordLucaUnconditional PomeranceUnconditional FordLucaQ1Unconditional SchemmelUnconditional SchemmelDensity FordLucaQ2 ShiftDensity PomeranceOrdered SchemmelShift Schemmel6Unconditional ShiftCriterion
+lake build FordLucaUnconditional PomeranceUnconditional FordLucaQ1Unconditional SchemmelUnconditional SchemmelDensity FordLucaQ2 ShiftDensity PomeranceOrdered SchemmelShift Schemmel6Unconditional ShiftCriterion BarthelMuellerUnconditional
 lake env lean AxiomsFL.lean; lake env lean AxiomsPom.lean; lake env lean AxiomsFLQ1.lean
-lake env lean AxiomsSchemmel.lean; lake env lean AxiomsFLQ2.lean; lake env lean AxiomsShift.lean; lake env lean AxiomsSchemmel6.lean; lake env lean AxiomsCriterion.lean; lake env lean AxiomsAllK.lean
+lake env lean AxiomsSchemmel.lean; lake env lean AxiomsFLQ2.lean; lake env lean AxiomsShift.lean; lake env lean AxiomsSchemmel6.lean; lake env lean AxiomsCriterion.lean; lake env lean AxiomsAllK.lean; lake env lean AxiomsBM.lean
 lake env leanchecker <target>   # for each target above
 ```
 
@@ -47,6 +47,7 @@ The Python computations were not rerun in this pass: the Q1 and Schemmel witness
 | 10c | Shift k=6: for every x>0 with Φ₆(x)≠0 and 5∣Φ₆(x) there is a prime r>6 with r−6∣Φ₆(x), r²∤x, so the Thm 5.8 condition fails (8,415 Lucas certificates) | `schemmel6_condition_fails` (Schemmel6Unconditional) | yes | None found; Yip's thesis conjectures ℓ₆=∞ (the Carmichael analogue at k=6, Conj. 5.8.1) with no GRH results. The case 5∤Φ₆(x) stays open |
 | 11 | Exact criterion, k ∈ {1,2}: r−k ∤ P_k(r) ⇔ some prime p ≥ 8192 has p² ∣ r−k and r is the least prime s>k with p ∣ s−k (2,055 chains, 4,306 Lucas certificates). Computation (compute/leastprime.c): no base p ≤ 4·10⁹ fails, for both k | `ShiftCriterion.criterion`, `pomerance_criterion`, `subbarao_yip_criterion` (ShiftCriterion) | yes | k=1 is Koch's Corollary 2 (Nov 2026, threshold 45000, not in Lean). k=2 appears new |
 | 11b | Exact criterion for every shift 1 ≤ k ≤ 50: r−k ∤ P_k(r) ⇔ either a prime p ≤ k is deficient (then r < (64k·max(24,k))²; Python lists 406 such pairs (k, r), largest (43, 617), none for k = 1, 2), or the case-11 condition holds with p > k. General form `criterion_general` takes a finite supply hypothesis for k < p < 8192; the k ≤ 50 supply is a kernel-checked table (50,963 chains, 104,596 Lucas certificates, SHA-256 d041a0c5…) | `ShiftCriterion.criterion_le_50`, `criterion_general`, `smallDeficient_lt` (ShiftCriterion) | yes | SY Remark 5.11 asks about general k; no exact criterion found for k ≥ 2 |
+| 12 | Barthel–Müller Conjecture 2 for t ≥ 2: for every q ≥ 2, real X ≥ q² and a coprime to q there is a prime p ≡ a (mod q) with X < p < qX; hence q^t < p < q^(t+1) for every real (and integer) t ≥ 2. Analytic for q ≥ 1024 and beyond an explicit cutoff H(q); the rest is a kernel-checked table (338 moduli, 69,308 Lucas certificates); q = 2 is Bertrand | `barthel_mueller_conjecture_two`, `barthel_mueller_conjecture_two_rpow`, `barthel_mueller_window` (BarthelMuellerUnconditional) | yes | Integer t: Koch, Zenodo 24560310 (2026-11-26), prose, GRH for q ≥ 45000 plus Barthel–Müller's computation. **New:** the Lean proof, threshold 1024, real exponents at small moduli |
 
 ## Open
 - Ford–Luca Q2 / OEIS A229289 (infinitely many F = 4) and Q3. See the README sections from

@@ -932,3 +932,52 @@ with `p ∣ s − k`. The corollaries are `pomerance_criterion` (k = 1) and `sub
 - Finite checks in Python: `Schemmel/search_squares.py` (k = 2) and `Schemmel/search_squares_shift1.py`
   (k = 1). For every prime `p ≤ 10^6` the least prime `≡ k (mod p)` is not `≡ k (mod p²)`. So a counterexample
   to Pomerance's ordered conjecture or to SY 5.9 needs a prime `p > 10^6` with that property.
+
+### Exact criterion for every shift k ≤ 50 (Lean, 2026-12-05)
+
+[ShiftCriterion/General.lean](../../Assembly/ShiftCriterion/General.lean) proves `criterion_general`.
+For any `k ≥ 1`, assuming `FiniteSupply k` (chains for the bases `k < p < 8192`), it shows:
+`r − k ∤ P_k(r)` iff either
+- a prime `p ≤ k` is deficient, i.e. `v_p(P_k(r)) < v_p(r − k)`, or
+- the case-1/2 condition holds with `p > k`.
+
+`smallDeficient_lt` shows that deficiencies at primes `p ≤ k` occur only for
+`r < (64k·max(24,k))²`. It uses one GRH progression count with residue `k mod p`.
+
+[ShiftCriterion/AllK.lean](../../Assembly/ShiftCriterion/AllK.lean) discharges `FiniteSupply k` for every
+`1 ≤ k ≤ 50`, giving `criterion_le_50`. It uses the kernel-checked `TableData50` (50,963 chains, 104,596 Lucas
+certificates; `generate_table.py --kmax 50`; SHA-256 `d041a0c5…`).
+- Run times: elaboration 322 s, kernel check 1050 s.
+- Audit: `AxiomsAllK.lean` reports the three standard axioms, and `leanchecker` passes on `ShiftCriterion.AllK`,
+  `ShiftCriterion.General` and `ShiftCriterion.TableCheck50`.
+
+Astra's Python computation ([ASTRA_SHIFT_ALL_K.md](../../../ASTRA_SHIFT_ALL_K.md)) finds 406 small-base
+exceptions `(k, r)` for `k ≤ 50`, the largest being `(43, 617)`. There are none for `k = 1, 2`.
+
+### Barthel–Müller, Conjecture 2 for exponents t ≥ 2 (Lean, 2026-12-05)
+
+The files are in [BarthelMueller/](BarthelMueller/), with the blueprint in [ASTRA_BARTHEL_MUELLER.md](../../../ASTRA_BARTHEL_MUELLER.md).
+The assembly in [BarthelMuellerUnconditional.lean](../../Assembly/BarthelMuellerUnconditional.lean)
+proves, for every `q ≥ 2`, every real `X ≥ q²` and every unit `a` mod `q`, a prime `X < p < qX`
+with `p ≡ a (mod q)`. Hence there is a prime `q^t < p < q^(t+1)` in every reduced class, for every real
+(and integer) `t ≥ 2`.
+- `Window.lean`: two weighted class sums, at `Y = qn` and `Z = 2n` with weight `c = 2(1 − 1/q)`,
+  isolate the open window. The GRH bounds then give
+  `φ(q)·#primes·log Y ≥ (q−2)²n/(2q) − U√Y − 2V√Z`.
+- `Tail.lean`: this lower bound is positive for all `q ≥ 1024`, `n ≥ q²`, and for `n ≥ H(q)` at each
+  smaller modulus. `H(q)` is an explicit natural-number cutoff.
+- `Table.lean`, `TableData.lean`, `TableCheck.lean`: the remaining range is `3 ≤ q < 1024`, `q² ≤ n < H(q)`.
+  - Chains of Lucas-certified primes cover it: 338 moduli (largest 733), 68,892 classes and 69,308 witnesses
+    (32,830 distinct, at most 1,086,331).
+  - `generate_chains.py` reproduces these counts, and they match Astra's independent run. SHA-256 `c18daac4…`.
+- `q = 2` is Bertrand's postulate.
+- Verification (2026-12-05): `lake build BarthelMuellerUnconditional` passes. `AxiomsBM.lean` reports only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` passes on all seven modules, run one module per call; the table replay takes 724 s.
+
+Prior art: Koch (Zenodo record 24560310, 2026-11-26) proves the integer-exponent statement in prose. He uses
+GRH for `q ≥ 45000` and relies on Barthel–Müller's computation below that. Koch notes that a Lean formalization is pending.
+Our contributions are:
+- the Lean proof;
+- the lower analytic threshold (1024);
+- real exponents at the small moduli.
+
+The integer-`t` statement itself is not new.
