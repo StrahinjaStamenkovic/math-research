@@ -954,6 +954,15 @@ certificates; `generate_table.py --kmax 50`; SHA-256 `d041a0c5…`).
 Astra's Python computation ([ASTRA_SHIFT_ALL_K.md](../../../ASTRA_SHIFT_ALL_K.md)) finds 406 small-base
 exceptions `(k, r)` for `k ≤ 50`, the largest being `(43, 617)`. There are none for `k = 1, 2`.
 
+### Exact criterion for every shift k ≥ 1 (Lean, 2026-12-05)
+
+[ShiftCriterion/AllShifts.lean](../../Assembly/ShiftCriterion/AllShifts.lean) proves `criterion_all`, which is `criterion_le_50` without the bound on `k`.
+- `finiteSupply_all` discharges `FiniteSupply k` for every `k ≥ 1`. It takes the least prime of the class `k mod p` below `p²`, then one Barthel–Müller prime (`BarthelMueller.core`) in each window `(p^t, p^(t+1))`, `2 ≤ t < e`.
+- `least_below_sq` covers the least primes. For every prime `p < 8192` and `1 ≤ k < p` (3,907,613 pairs) there is a prime `j p + k` with `1 ≤ j ≤ min(p−1, 168)`, and in practice `j ≤ 135`.
+  - [Mask.lean](../../Assembly/ShiftCriterion/Mask.lean) checks this with one certified prime bitmask. The bitmask is a balanced tree of 35,310 Lucas certificates (largest 1,029,349) combined by divide-and-conquer OR. A fold of big-number shifts per modulus then does the check.
+  - Run times: `generate_mask.py` produces the data (SHA-256 `55842d75…`). Elaboration takes 596 s and the kernel check 570 s.
+- Audit: `AxiomsAllShifts.lean` reports only the standard three axioms, and `leanchecker` passes.
+
 ### Barthel–Müller, Conjecture 2 for exponents t ≥ 2 (Lean, 2026-12-05)
 
 The files are in [BarthelMueller/](BarthelMueller/), with the blueprint in [ASTRA_BARTHEL_MUELLER.md](../../../ASTRA_BARTHEL_MUELLER.md).
