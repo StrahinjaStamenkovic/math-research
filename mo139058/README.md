@@ -38,7 +38,7 @@ The bound 58 is the largest for which every number in the orbits stays below 2�
 
 This extends the classical case of gaps 1, 2 and 4, which is LTS R1.H1.
 
-## The first prime can be arbitrarily late (Astra)
+## The first prime can be arbitrarily late (Astra; Lean: `lean/LateFirstPrime.lean`)
 
 **Statement:** fix a prime `p ≥ 5` and `K ≥ 1`. Then there are infinitely many primes `q = p + D`, with `6 ∣ D`, such that every element of the class `p⁻¹ (mod D)` below `K·D` is composite.
 
@@ -47,6 +47,8 @@ This extends the classical case of gaps 1, 2 and 4, which is LTS R1.H1.
 2. For each `j < K`, pick a distinct prime `ℓ_j > p(1 + pK) + 6` and impose `D ≡ −(1 + pj)⁻¹ (mod ℓ_j)`. Then `ℓ_j ∣ r + jD`, so `r + jD` is a proper multiple of `ℓ_j` once `D` is large.
 3. The conditions mod 6, `p` and the `ℓ_j` combine into one residue class for `q`. It is a unit class: `q ≡ p` mod 2 and 3, `q ≡ −1` mod `p`, and `q ≢ 0` mod `ℓ_j` because `ℓ_j > p(1 + pj) − 1`.
 4. Dirichlet's theorem gives infinitely many primes `q` in that class.
+
+**Lean:** `MO139058.late_first_prime` in [lean/LateFirstPrime.lean](lean/LateFirstPrime.lean) (Mathlib only). For a prime `p ≥ 5` and any `K, N` it gives a prime `q > N` with `6 ∣ q − p`, such that no `s < K (q − p)` with `s p ≡ 1 (mod q − p)` is prime. Its axioms are the standard three. Build it from `cubes/PrimeCubes` with `lake env lean ../../mo139058/lean/LateFirstPrime.lean`.
 
 The condition `D ≡ 6 (mod 12)` can be imposed as well.
 
