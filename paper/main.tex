@@ -188,7 +188,13 @@ every positive integer equals $n/D(n)$ for some positive even $n$.
 \Lean{all_sublevels_bounded_iff_bernoulli_ratios}.)
 The primes with $f(q)\le4$ are exactly OEIS A229289, which is conjectured to be infinite. The
 first statement thus links that conjecture, and A341858, to Ford--Luca's Question~2.
-Computation shows that any solution of $n=2D(n)$ exceeds $10^{731195}$.
+Every prime in Ford's case~(I) of the Carmichael--Klee search \cite{Ford98} has $f\le4$. Its
+predecessor is $6k$ or $12k$ with $k$ a product of distinct earlier such primes above $3$, so the
+only proper prime power in it is $4$ (\Lean{F\_le\_four\_of\_rule}). Since the product of any
+finite set of primes with $f\le4$ divides a solution of $n=2D(n)$
+(\Lean{prod\_dvd\_bernoulli\_fixed}), Ford's 126{,}520{,}174 case~(I) primes, whose product exceeds
+$10^{5{,}001{,}850{,}000}$, give $n>10^{5{,}001{,}850{,}000}$. This replaces our own sieve bound
+$10^{731195}$.
 
 \section{Credit and prior art}\label{sec:credit}
 The deduction ``Dirichlet GRH $+$ Ford--Luca $\Rightarrow$ every value of $\lambda$ is taken twice''
@@ -201,6 +207,7 @@ were produced with Astra (OpenAI), and the Lean implementations with Claude (Ant
 
 \begin{thebibliography}{9}
 \bibitem{BM} J.~Barthel, V.~M\"uller, A conjecture on primes in arithmetic progressions and geometric intervals, Amer.\ Math.\ Monthly 129 (2022), 979--983.
+\bibitem{Ford98} K.~Ford, The distribution of totients, Ramanujan J.\ 2 (1998), 67--151, arXiv:1104.3264.
 \bibitem{FL} K.~Ford, F.~Luca, The number of solutions of $\lambda(x)=n$, Integers 11A (2011), arXiv:1010.5442.
 \bibitem{Koch} B.~L.~Koch, The $t=2$ case of the Barthel--M\"uller conjecture, Zenodo (2026), doi:10.5281/zenodo.24560310.
 \bibitem{Pom74} C.~Pomerance, On Carmichael's conjecture, Proc.\ Amer.\ Math.\ Soc.\ 43 (1974), 297--298.

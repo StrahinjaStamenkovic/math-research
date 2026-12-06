@@ -991,3 +991,14 @@ Our contributions are:
 - real exponents at the small moduli.
 
 The integer-`t` statement itself is not new.
+
+### Ford's Carmichael–Klee primes and the Bernoulli fixed point (Lean, 2026-12-06)
+
+[CaseI.lean](CaseI.lean) proves `F_le_four_of_rule`. If `P − 1 = 2^a · 3 · k` with `a ∈ {1, 2}`, and `k` is squarefree with every prime factor above `3` of value `F ≤ 4`, then `F P ≤ 4`. The seeds `7, 13, 43` are checked as well.
+- This is exactly the case (I) rule of the Carmichael–Klee search: adjoin `6k + 1` or `12k + 1`, where `k` is a product of distinct earlier primes other than `2, 3`. See Ford, *The distribution of totients*, Ramanujan J. 2 (1998), §7.3, arXiv:1104.3264, pp. 38–39.
+- So every case (I) prime has `F ≤ 4`.
+- `prod_dvd_bernoulli_fixed`: twice the product of any finite set of primes with `F ≤ 4` divides every positive even solution of `n = 2·denom(B_n)`.
+- Ford found 126,520,174 case (I) primes, with product greater than `10^5,001,850,000`. Hence any such `n` exceeds `10^5,001,850,000`. Our sieve prefix had given `10^731195`.
+- The numerical input is Ford's computation and is not re-checked here. Hughes's November 2026 preprint (unrefereed) reports a larger case (I) set, implying roughly `10^50,000,000,000`.
+- Audit: the axioms are the standard three. Astra found the connection; see [ASTRA_FL_Q2_NEXT.md](../../../ASTRA_FL_Q2_NEXT.md).
+

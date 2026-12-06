@@ -57,6 +57,42 @@ This reuses von Staudt–Clausen: A027642(n) = ∏ p over primes p with p−1 | 
 - Before submitting, extend the data further and check the definition against Yip's (2.4.5).
   Our closure enumeration is equivalent: each term depends only on smaller terms.
 
+## 5. A229289 and A341858: lower bound from Ford's case (I) primes (fact sheet, 2026-12-06)
+
+This is a fact sheet, not paste-ready text. The OEIS AI policy asks the human author to understand,
+verify and write the comment, and to add the result minimally: one sentence plus one link. It
+supersedes the "exceeds 10^731195" sentence in the item 1 draft.
+
+**Facts:**
+1. Ford, *The distribution of totients*, Ramanujan J. 2 (1998) 67–151, §7.3, pp. 38–39 of
+   arXiv:1104.3264, describes the Carmichael–Klee search.
+   - Case (I) adjoins primes P = 6k+1 or 12k+1, where k is a product of distinct earlier primes
+     other than 2 and 3, starting from 7, 13 and 43.
+   - It found 126,520,174 such primes, and the product of the case (I) primes exceeds
+     10^5,001,850,000 (p. 39, "numbers greater than 10^5,001,850,000").
+2. Every such prime P is a term of A229289: f(P) ≤ 4.
+   - P − 1 = 2·3·k or 4·3·k with k squarefree, so the only proper prime power dividing P − 1 is
+     4 = 2².
+   - The simple factors 2, 3 and the primes of k have f ≤ 4, by induction from the seeds.
+   - Lean: `FordLuca.F_le_four_of_rule`, `F_seven`, `F_thirteen`, `F_fortythree` in
+     `cubes/PrimeCubes/FordLuca/CaseI.lean`.
+3. If n = 2*A027642(n) has a positive even solution, then twice the product of any finite set of
+   terms of A229289 divides n.
+   - Lean: `FordLuca.prod_dvd_bernoulli_fixed`, using `bounded_four_iff_bernoulli_fixed`.
+4. Hence, if A229289 is finite, its unique associated solution n exceeds 10^5,001,850,000. The
+   numerical input is Ford's computation; the deduction is formalized.
+
+**Checks you should do yourself before writing:**
+- Read Ford §7.3 (pp. 38–39) to confirm the case (I) rule and the product bound.
+- Read the Lean statements of the three lemmas above.
+
+**What it amounts to:** for A229289, "if this sequence is finite, then n = 2*A027642(n) has a
+solution n > 10^5,001,850,000". It would replace our weaker 10^731195. For A341858 it is the same
+statement through the equivalence in item 2.
+
+**Do not cite:** Hughes's November 2026 preprint (a larger case (I) set, implying roughly
+10^50,000,000,000). It is unrefereed and its data files are not fully public.
+
 ## Before any of these
 - Lean proofs are public at https://github.com/StrahinjaStamenkovic/math-research. Add that link
   to the LINKS section wherever a comment says "(Proved in Lean 4)".
